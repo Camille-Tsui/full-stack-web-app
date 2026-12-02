@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
-
+import Link from "next/link";
 
 
 interface Movie {
@@ -34,19 +34,21 @@ const MovieList = () => {
     console.log("Movies:", movies);
   }, []);
 
-  if (loading) return <p>Loading movies...</p>;
+  if (loading) return (
+        <div className="flex justify-center">
+            <p className="text-sm text-slate-400 mt-4">Loading…</p>
+        </div>
+  )
 
   return (
-    <main>
-      <h1>Movies</h1>
-      <ul>
+      <ul className="w-lg bg-white rounded-xl border border-slate-200 mt-4">
         {movies.map((movie) => (
-          // <li key={movie.id}>{movie.title}</li>
-          <li key={movie.id}>{movie.title}</li>
+          <Link href={"/movie/" + movie.id} key={movie.id}>
+
+          <li className="flex p-2 border-b border-slate-200 font-medium hover:text-blue-500" key={movie.id}>{movie.title}</li>
+          </Link>
         ))}
-      </ul>
-      <p>Test</p>
-    </main>
+        </ul>
   );
 }
 
