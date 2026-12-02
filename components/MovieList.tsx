@@ -18,6 +18,7 @@ const MovieList = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // getting id and title data from supabase
   useEffect(() => {
     const loadMovies = async () => {
       setLoading(true);
@@ -34,12 +35,14 @@ const MovieList = () => {
     console.log("Movies:", movies);
   }, []);
 
+  // loading screen when list isent fully loaded yet
   if (loading) return (
         <div className="flex justify-center">
             <p className="text-sm text-slate-400 mt-4">Loading…</p>
         </div>
   )
 
+  // returns the movie list
   return (
       <ul className="w-lg bg-white rounded-xl border border-slate-200 mt-4">
         {movies.map((movie) => (

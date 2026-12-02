@@ -1,5 +1,4 @@
 
-
 import Link from "next/link"
 import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
@@ -17,14 +16,16 @@ interface PageProps {
 
 const DetailPage = async ({ params }: PageProps) => {
   const { id } = await params;
-
+    // getting all the movie details from supa base
   const { data: detail, error } = await supabase.from("movies").select("*").eq("id", id).single<Detail>();
 
+  // goes to 404 page if page not found
   if (error || !detail) {
     console.error(error);
     return notFound();
   }
 
+  // returns movie details
   return (
     <main className="max-w-2xl mx-auto p-6">
       <Link
@@ -44,15 +45,6 @@ const DetailPage = async ({ params }: PageProps) => {
                 <li key={actor}>- {actor}</li>
             ))}
         </ul>
-        {/* <h1 className="text-2xl font-bold">{detail.title}</h1>
-        <p className="text-slate-500 mt-1">Released: {detail.release_year}</p>
-
-        <h2 className="font-semibold mt-6 mb-2">Cast</h2>
-        <ul className="list-disc list-inside">
-          {detail.actors?.map((actor) => (
-            <li key={actor}>{actor}</li>
-          ))}
-        </ul> */}
       </article>
     </main>
   );
