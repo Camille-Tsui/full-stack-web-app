@@ -199,8 +199,8 @@ const MovieList = () => {
               <p className="text-sm text-slate-600 font-normal">{movie.actors?.join(", ")}</p>
             </div>
             <div className="flex gap-3">
-              <button onClick={() => handleEdit(movie)} className="text-sm font-semibold text-blue-700 hover:underline cursor-pointer">Edit</button>
-              <button onClick={() => handleDelete(movie)} className="text-sm font-semibold text-rose-600 hover:underline cursor-pointer">Delete</button>
+              <button onClick={() => handleEdit(movie)} className="text-sm font-semibold bg-blue-600 text-blue-50 p-2 rounded hover:bg-blue-700 cursor-pointer">Edit</button>
+              <button onClick={() => handleDelete(movie)} className="text-sm font-semibold bg-red-600 text-blue-50 p-2 rounded hover:bg-red-700 cursor-pointer">Delete</button>
             </div>
           </li>
         ))}
