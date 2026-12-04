@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Movie Viewer",
-  description: "CPRG 306 Week 8 activity",
+  description: "Movie Viewer",
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
