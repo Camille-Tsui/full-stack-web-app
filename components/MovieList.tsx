@@ -45,7 +45,7 @@ const MovieList = () => {
     loadMovies();
   }, []);
 
- 
+  // For adding a new movie, shows the form
   const handleAdd = () => {
     setForm(true);
     setEditMovie(null);
@@ -54,7 +54,7 @@ const MovieList = () => {
     setActors("");
   };
   
-
+  // For editing a movie, shows the form 
   const handleEdit = (movie: Movie) => { 
     setForm(true);
     setTitle(movie.title);
@@ -62,20 +62,20 @@ const MovieList = () => {
     setActors(movie.actors.join(", "));
     setEditMovie(movie);
   }
-
+  // Submits the form when users adds or edits a movie
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
     setSuccess("");
   
- 
+  // Validation check for the movie title, to see if it is empty or not.
   const movietitle = title.trim();
   if (movietitle === "") {
     setError("Please enter a movie title.");
     return;
   }
   
-  
+  // Validation check for the release year, to see if it the year is empty, a number, not a negative number, and year is not future year.
   const year = Number(releaseYear);
   const currentYear = new Date().getFullYear();
   if (releaseYear.trim() === "" || !Number.isInteger(year) || year < 0 ||year > currentYear) {
@@ -83,7 +83,8 @@ const MovieList = () => {
     return;
   }
 
-  
+  // Validation check for the actors, to see if it's empty or not.
+  // Actors are split by commas, and whitespaces are trimmed.
   const actorsList = actors
   .split(",").map((actor) => actor.trim()).filter((actor) => actor !== "");
 
@@ -92,7 +93,7 @@ const MovieList = () => {
     return;
   }
 
- 
+  // Data to be saved to Supabase/Database.
   const movieData = {
     title: movietitle,
     release_year: year,
@@ -101,7 +102,7 @@ const MovieList = () => {
 
   setSaving(true);
 
- 
+  // Edit/Update the movie information.
   if (editMovie) {
     const { error } = await supabase
       .from("movies")
@@ -130,7 +131,7 @@ const MovieList = () => {
   await loadMovies();
   };
   
-
+  // Deletes movie from the list with a confirmation prompt asking the user if they are sure they want to delete the movie.
    const handleDelete = async (movie: Movie) => {
     if (!confirm("Are you sure you want to delete this movie?")){
       return;
@@ -149,6 +150,7 @@ const MovieList = () => {
   };
 
 
+  // loading screen when list isent fully loaded yet
   if (loading) return (
         <div className="flex justify-center">
             <p className="text-sm text-slate-400 mt-4">Loading…</p>
