@@ -27,7 +27,7 @@ const DetailPage = async ({ params }: PageProps) => {
 
   // returns movie details
   return (
-    <main className="max-w-2xl mx-auto p-6">
+    <main className=" mx-30 mx-full p-6">
       <Link
         href="/"
         className="text-sm font-semibold text-blue-700 hover:underline"
@@ -35,7 +35,7 @@ const DetailPage = async ({ params }: PageProps) => {
         ← Back to all
       </Link>
 
-      <article className="flex flex-col items-center bg-white rounded-xl border border-slate-200 p-8 mt-4">
+      <article className="flex flex-col items-center  bg-white rounded-xl border border-slate-200 p-8 mt-4">
         <h1 className="text-3xl font-extrabold">{detail.title}</h1>
         <p>{detail.release_year}</p>
 
